@@ -1,575 +1,249 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>용우회 1박 2일 일정표</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --primary: #0f172a;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
-      --meal-accent: #d97706;
-      --meal-soft: #fffbeb;
-      --meal-border: #fde68a;
-      --text-main: #1e293b;
-      --text-sub: #64748b;
-      --border-light: #e2e8f0;
-      --naver-green: #03c75a;
-      --naver-hover: #02b351;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>용우회 1박 2일 일정표</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#13283b; --paper:#e9eef1; --white:#fff;
+  --line:#c3cdd4; --line-soft:#dde4e8;
+  --text:#1b2d3c; --sub:#4a5c6a;
+  --sea:#1d6a78; --sea-soft:#e6f1f3; --sea-deep:#14505c;
+  --meal:#8a4f08; --meal-bg:#fdf6e8; --meal-time:#f8ebcf; --meal-bar:#d98a1f;
+  --naver:#03c75a; --naver-h:#02b351;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  background:var(--paper);color:var(--text);
+  font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding:max(20px,env(safe-area-inset-top)) 16px max(48px,env(safe-area-inset-bottom));
+}
+.wrap{max-width:660px;margin:0 auto}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+/* 상단 */
+.hero{background:var(--ink);color:#fff;border-radius:18px;padding:30px 24px 28px;margin-bottom:16px}
+.hero .place{display:inline-block;font-size:14px;font-weight:600;color:#bcd3dd;border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:29px;font-weight:800;letter-spacing:-.6px;line-height:1.25;word-break:keep-all}
+.hero p{font-size:17px;font-weight:500;color:#cfdde5;margin-top:8px}
 
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      padding: 24px 16px 48px;
-    }
+/* 날짜 이동 탭 */
+.tabs{display:flex;gap:10px;position:sticky;top:10px;z-index:10;margin-bottom:28px}
+.tabs a{
+  flex:1;text-align:center;text-decoration:none;color:var(--ink);background:var(--white);
+  font-size:16px;font-weight:700;padding:14px 8px;border-radius:12px;
+  border:1.5px solid var(--ink);box-shadow:0 3px 10px rgba(19,40,59,.12);
+}
+.tabs a:hover,.tabs a:focus-visible{background:var(--ink);color:#fff;outline:none}
 
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-    }
+/* 날짜 블록 */
+.day{
+  background:var(--white);border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;
+  margin-bottom:36px;scroll-margin-top:84px;box-shadow:0 8px 22px -12px rgba(19,40,59,.35);
+}
+.day-head{background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px}
+.day-head h2{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.day-head .where{font-size:15px;font-weight:500;color:#bcd3dd;margin-top:4px}
+.day-no{flex:none;font-size:15px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 14px}
 
-    /* Header Section */
-    .hero-header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 28px 24px;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
-      position: relative;
-      overflow: hidden;
-    }
+/* 일정 목록 */
+.rows{list-style:none}
+.row{display:grid;grid-template-columns:96px 1fr;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.when{
+  background:#f3f6f8;border-right:1px solid var(--line);
+  padding:18px 10px 18px 16px;display:flex;flex-direction:column;gap:3px;
+}
+.when b{font-size:21px;font-weight:800;letter-spacing:-.4px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.when span{font-size:14.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.what{padding:18px 18px 20px}
+.what h3{font-size:19.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink);line-height:1.4;word-break:keep-all}
+.addr{font-size:15.5px;font-weight:500;color:var(--sub);line-height:1.55;margin-top:7px;word-break:keep-all}
+.addr + .addr{margin-top:3px}
+.note{
+  margin-top:12px;padding:11px 13px;background:var(--sea-soft);border-left:4px solid var(--sea);
+  border-radius:4px 10px 10px 4px;font-size:15.5px;font-weight:600;color:var(--sea-deep);line-height:1.55;word-break:keep-all;
+}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.nv{
+  display:inline-flex;align-items:center;gap:7px;background:var(--naver);color:#fff;text-decoration:none;
+  font-size:15px;font-weight:700;padding:9px 14px;border-radius:9px;
+}
+.nv:hover,.nv:focus-visible{background:var(--naver-h);outline:none}
+.nv i{font-style:normal;font-weight:900;font-size:12.5px;background:rgba(255,255,255,.25);width:19px;height:19px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center}
 
-    .hero-header::after {
-      content: "";
-      position: absolute;
-      top: -30px;
-      right: -30px;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
-      border-radius: 50%;
-    }
+/* 식사 */
+.row.meal{background:var(--meal-bg)}
+.row.meal .when{background:var(--meal-time);border-right-color:#e6cf9f;box-shadow:inset 5px 0 0 var(--meal-bar)}
+.row.meal .when b{color:var(--meal)}
+.chip{display:inline-block;font-size:13.5px;font-weight:700;color:var(--meal);background:#fff;border:1px solid #e6cf9f;border-radius:6px;padding:2px 9px;margin-bottom:8px}
 
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(4px);
-      color: #e0f2fe;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      letter-spacing: 0.3px;
-    }
+.foot{text-align:center;font-size:15px;font-weight:500;color:var(--sub);margin-top:4px}
 
-    .hero-header h1 {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 6px;
-    }
-
-    .hero-subtitle {
-      font-size: 15px;
-      color: #cbd5e1;
-      font-weight: 500;
-    }
-
-    /* Quick Tab Navigation */
-    .day-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-      position: sticky;
-      top: 12px;
-      z-index: 10;
-    }
-
-    .tab-btn {
-      flex: 1;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      color: var(--primary);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 12px;
-      border-radius: 14px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-      border: 1px solid var(--border-light);
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    /* Day Card */
-    .day-section {
-      background: var(--bg-card);
-      border-radius: 20px;
-      padding: 24px 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
-      border: 1px solid var(--border-light);
-      scroll-margin-top: 70px;
-    }
-
-    .day-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1.5px solid var(--border-light);
-    }
-
-    .day-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .day-tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* Timeline */
-    .timeline {
-      position: relative;
-      padding-left: 22px;
-    }
-
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 6px;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      background: #e2e8f0;
-      border-radius: 2px;
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-bottom: 22px;
-    }
-
-    .timeline-item:last-child {
-      padding-bottom: 0;
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: -22px;
-      top: 6px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid var(--accent);
-      box-shadow: 0 0 0 3px var(--bg-card);
-    }
-
-    .timeline-item.meal .timeline-dot {
-      border-color: var(--meal-accent);
-    }
-
-    .item-card {
-      background: #f8fafc;
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 15px 16px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .timeline-item.meal .item-card {
-      background: var(--meal-soft);
-      border-color: var(--meal-border);
-    }
-
-    .time-badge-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .time-text {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: -0.2px;
-    }
-
-    .timeline-item.meal .time-text {
-      color: #b45309;
-    }
-
-    .meal-pill {
-      font-size: 11px;
-      font-weight: 700;
-      background: #fef3c7;
-      color: #92400e;
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid #fde68a;
-    }
-
-    .place-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--primary);
-      word-break: keep-all;
-      line-height: 1.35;
-    }
-
-    .addr-list {
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .addr-text {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-sub);
-      word-break: keep-all;
-    }
-
-    .note-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #1e40af;
-      word-break: keep-all;
-      line-height: 1.45;
-    }
-
-    .timeline-item.meal .note-box {
-      background: #ffffff;
-      border-color: #fcd34d;
-      color: #92400e;
-    }
-
-    .btn-group {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .naver-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--naver-green);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(3, 199, 90, 0.2);
-      transition: background 0.15s ease;
-    }
-
-    .naver-btn:hover {
-      background: var(--naver-hover);
-    }
-
-    .naver-icon {
-      font-weight: 900;
-      font-size: 12px;
-      background: rgba(255,255,255,0.2);
-      width: 16px;
-      height: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 4px;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-sub);
-      margin-top: 12px;
-    }
-  </style>
+@media (max-width:380px){
+  .row{grid-template-columns:84px 1fr}
+  .when{padding:16px 8px 16px 12px}
+  .when b{font-size:19px}
+  .what{padding:16px 14px 18px}
+  .what h3{font-size:18.5px}
+  .day-head h2{font-size:23px}
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero-header">
-      <div class="badge">통영 · 고성 1박 2일</div>
-      <h1>용우회 1박 2일 일정표</h1>
-      <p class="hero-subtitle">12월 19일(토) – 12월 20일(일)</p>
-    </header>
+<div class="wrap">
 
-    <nav class="day-tabs">
-      <a href="#day1" class="tab-btn">1일차 · 12/19(토)</a>
-      <a href="#day2" class="tab-btn">2일차 · 12/20(일)</a>
-    </nav>
+<header class="hero">
+  <div class="place">통영 · 고성 1박 2일</div>
+  <h1>용우회 1박 2일 일정표</h1>
+  <p>12월 19일(토) – 12월 20일(일)</p>
+</header>
 
-    <!-- 1일차 -->
-    <section id="day1" class="day-section">
-      <div class="day-header">
-        <h2 class="day-title">📅 12월 19일 (토)</h2>
-        <span class="day-tag">DAY 1 · 통영 & 고성</span>
-      </div>
+<nav class="tabs">
+  <a href="#day1">1일차 · 12/19(토)</a>
+  <a href="#day2">2일차 · 12/20(일)</a>
+</nav>
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">10:00 ~ 11:00</span>
-            </div>
-            <div class="place-title">🤝 만남 - 통영마리나리조트 주차장2</div>
-            <div class="addr-list">
-              <div class="addr-text">📍 경남 통영시 도남동 645 (큰발개1길 33)</div>
-            </div>
-            <div class="btn-group">
-              <a href="https://search.naver.com/search.naver?query=통영+마리나리조트+주차장2" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 네이버 검색</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">11:00 ~ 12:00</span>
-            </div>
-            <div class="place-title">🚡 통영케이블카</div>
-            <div class="addr-list">
-              <div class="addr-text">📍 경남 통영시 발개로 205 (도남동 349-1)</div>
-            </div>
-            <div class="btn-group">
-              <a href="https://search.naver.com/search.naver?query=통영케이블카" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 네이버 검색</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item meal">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">12:00 ~ 13:30</span>
-              <span class="meal-pill">점심 식사</span>
-            </div>
-            <div class="place-title">🍚 토담 (찜 전문)</div>
-            <div class="addr-list">
-              <div class="addr-text">📍 경남 통영시 봉수로 67 (봉평동 224-7)</div>
-            </div>
-            <div class="btn-group">
-              <a href="https://search.naver.com/search.naver?query=통영+봉수로 67+찜" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 네이버 검색</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">13:30 ~ 15:30</span>
-            </div>
-            <div class="place-title">☕ 카페 - 드스텔라</div>
-            <div class="addr-list">
-              <div class="addr-text">📍 경남 통영시 운하1길 65 (미수동 1-1)</div>
-            </div>
-            <div class="btn-group">
-              <a href="https://search.naver.com/search.naver?query=통영+드스텔라" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 네이버 검색</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">15:30 ~ 16:00</span>
-            </div>
-            <div class="place-title">🌊 해저터널</div>
-            <div class="addr-list">
-              <div class="addr-text">📍 공영주차장: 경남 통영시 봉평동 446-20 (미수해안로 164-20)</div>
-            </div>
-            <div class="btn-group">
-              <a href="https://search.naver.com/search.naver?query=통영+해저터널공영주차장" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 네이버 검색</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">16:00 ~ 17:00</span>
-            </div>
-            <div class="place-title">🌳 이순신공원 또는 동피랑 벽화마을 (당일 택일)</div>
-            <div class="addr-list">
-              <div class="addr-text">📍 이순신공원: 경남 통영시 정량동 688-1</div>
-              <div class="addr-text">📍 동피랑 벽화마을: 경남 통영시 동피랑1길 6-18 (동호동 118-1)</div>
-            </div>
-            <div class="btn-group">
-              <a href="https://search.naver.com/search.naver?query=통영+이순신공원" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 이순신공원 검색</a>
-              <a href="https://search.naver.com/search.naver?query=동피랑+벽화마을" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 동피랑 벽화마을 검색</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">17:00 ~ 18:00</span>
-            </div>
-            <div class="place-title">🏨 경남교육종합복지관 - 주차</div>
-            <div class="addr-list">
-              <div class="addr-text">📍 경남 고성군 회화면 회진로 296</div>
-            </div>
-            <div class="note-box">🚗 차량 이동: 승용차 5대 중 3대는 주차하고, 2대에 나누어 타고 기와실비로 이동</div>
-            <div class="btn-group">
-              <a href="https://search.naver.com/search.naver?query=경남교육종합복지관" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 네이버 검색</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item meal">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">18:00 ~ 20:00</span>
-              <span class="meal-pill">저녁 식사</span>
-            </div>
-            <div class="place-title">🍲 기와실비</div>
-            <div class="addr-list">
-              <div class="addr-text">📍 경남 고성군 회화면 배둔로 14-7 (배둔리 819-64)</div>
-            </div>
-            <div class="note-box">🚕 복귀 안내: 승용차 1대만 복지관으로 돌아오고, 나머지 1대는 기와실비에 둔 채 택시를 타고 복지관으로 복귀 (택시비는 회비에서 지급)</div>
-            <div class="btn-group">
-              <a href="https://search.naver.com/search.naver?query=고성+기와실비" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 네이버 검색</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">20:00 ~</span>
-            </div>
-            <div class="place-title">🏡 경남교육종합복지관 - 휴식</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2일차 -->
-    <section id="day2" class="day-section">
-      <div class="day-header">
-        <h2 class="day-title">📅 12월 20일 (일)</h2>
-        <span class="day-tag">DAY 2 · 고성</span>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item meal">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">07:30 ~ 08:30</span>
-              <span class="meal-pill">아침 식사</span>
-            </div>
-            <div class="place-title">🍜 누룽지, 라면</div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">08:30 ~ 10:00</span>
-            </div>
-            <div class="place-title">☕ 복지관 시설이용 (커피 등)</div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">10:00 ~ 12:00</span>
-            </div>
-            <div class="place-title">🏞️ 당항포 관광</div>
-            <div class="addr-list">
-              <div class="addr-text">📍 경남 고성군 회화면 당항만로 1116 (당항포관광지)</div>
-            </div>
-            <div class="btn-group">
-              <a href="https://search.naver.com/search.naver?query=당항포관광지" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 네이버 검색</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item meal">
-          <div class="timeline-dot"></div>
-          <div class="item-card">
-            <div class="time-badge-row">
-              <span class="time-text">12:00 ~ 13:00</span>
-              <span class="meal-pill">점심 식사</span>
-            </div>
-            <div class="place-title">🍲 진국본가</div>
-            <div class="addr-list">
-              <div class="addr-text">📍 경남 고성군 회화면 관인로 20 (배둔리 1288-74)</div>
-            </div>
-            <div class="note-box">🚗 차량 회수: 어제 저녁 식사 후 기와실비에 주차해 둔 승용차 1대를 찾아 귀가</div>
-            <div class="btn-group">
-              <a href="https://search.naver.com/search.naver?query=고성+진국본가" target="_blank" class="naver-btn"><span class="naver-icon">N</span> 네이버 검색</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      즐겁고 안전한 용우회 1박 2일 여행 되세요!
-    </footer>
+<!-- 1일차 -->
+<section id="day1" class="day">
+  <div class="day-head">
+    <div>
+      <h2>12월 19일 (토)</h2>
+      <div class="where">통영 &amp; 고성</div>
+    </div>
+    <span class="day-no">1일차</span>
   </div>
+  <ol class="rows">
+    <li class="row">
+      <div class="when"><b>10:00</b><span>~ 11:00</span></div>
+      <div class="what">
+        <h3>🤝 만남 - 통영마리나리조트 주차장2</h3>
+        <p class="addr">📍 경남 통영시 도남동 645 (큰발개1길 33)</p>
+        <div class="btns"><a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=통영+마리나리조트+주차장2"><i>N</i>네이버 검색</a></div>
+      </div>
+    </li>
+    <li class="row">
+      <div class="when"><b>11:00</b><span>~ 12:00</span></div>
+      <div class="what">
+        <h3>🚡 통영케이블카</h3>
+        <p class="addr">📍 경남 통영시 발개로 205 (도남동 349-1)</p>
+        <div class="btns"><a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=통영케이블카"><i>N</i>네이버 검색</a></div>
+      </div>
+    </li>
+    <li class="row meal">
+      <div class="when"><b>12:00</b><span>~ 13:30</span></div>
+      <div class="what">
+        <span class="chip">점심 식사</span>
+        <h3>🍚 토담 (찜 전문)</h3>
+        <p class="addr">📍 경남 통영시 봉수로 67 (봉평동 224-7)</p>
+        <div class="btns"><a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=통영+봉수로+67+찜"><i>N</i>네이버 검색</a></div>
+      </div>
+    </li>
+    <li class="row">
+      <div class="when"><b>13:30</b><span>~ 15:30</span></div>
+      <div class="what">
+        <h3>☕ 카페 - 드스텔라</h3>
+        <p class="addr">📍 경남 통영시 운하1길 65 (미수동 1-1)</p>
+        <div class="btns"><a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=통영+드스텔라"><i>N</i>네이버 검색</a></div>
+      </div>
+    </li>
+    <li class="row">
+      <div class="when"><b>15:30</b><span>~ 16:00</span></div>
+      <div class="what">
+        <h3>🌊 해저터널</h3>
+        <p class="addr">📍 공영주차장: 경남 통영시 봉평동 446-20 (미수해안로 164-20)</p>
+        <div class="btns"><a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=통영+해저터널공영주차장"><i>N</i>네이버 검색</a></div>
+      </div>
+    </li>
+    <li class="row">
+      <div class="when"><b>16:00</b><span>~ 17:00</span></div>
+      <div class="what">
+        <h3>🌳 이순신공원 또는 동피랑 벽화마을 (당일 택일)</h3>
+        <p class="addr">📍 이순신공원: 경남 통영시 정량동 688-1</p>
+        <p class="addr">📍 동피랑 벽화마을: 경남 통영시 동피랑1길 6-18 (동호동 118-1)</p>
+        <div class="btns">
+          <a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=통영+이순신공원"><i>N</i>이순신공원 검색</a>
+          <a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=동피랑+벽화마을"><i>N</i>동피랑 벽화마을 검색</a>
+        </div>
+      </div>
+    </li>
+    <li class="row">
+      <div class="when"><b>17:00</b><span>~ 18:00</span></div>
+      <div class="what">
+        <h3>🏨 경남교육종합복지관 - 주차</h3>
+        <p class="addr">📍 경남 고성군 회화면 회진로 296</p>
+        <div class="note">🚗 차량 이동: 승용차 5대 중 3대는 주차하고, 2대에 나누어 타고 기와실비로 이동</div>
+        <div class="btns"><a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=경남교육종합복지관"><i>N</i>네이버 검색</a></div>
+      </div>
+    </li>
+    <li class="row meal">
+      <div class="when"><b>18:00</b><span>~ 20:00</span></div>
+      <div class="what">
+        <span class="chip">저녁 식사</span>
+        <h3>🍲 기와실비</h3>
+        <p class="addr">📍 경남 고성군 회화면 배둔로 14-7 (배둔리 819-64)</p>
+        <div class="note">🚕 복귀 안내: 승용차 1대만 복지관으로 돌아오고, 나머지 1대는 기와실비에 둔 채 택시를 타고 복지관으로 복귀 (택시비는 회비에서 지급)</div>
+        <div class="btns"><a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=고성+기와실비"><i>N</i>네이버 검색</a></div>
+      </div>
+    </li>
+    <li class="row">
+      <div class="when"><b>20:00</b><span>~</span></div>
+      <div class="what">
+        <h3>🏡 경남교육종합복지관 - 휴식</h3>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- 2일차 -->
+<section id="day2" class="day">
+  <div class="day-head">
+    <div>
+      <h2>12월 20일 (일)</h2>
+      <div class="where">고성</div>
+    </div>
+    <span class="day-no">2일차</span>
+  </div>
+  <ol class="rows">
+    <li class="row meal">
+      <div class="when"><b>07:30</b><span>~ 08:30</span></div>
+      <div class="what">
+        <span class="chip">아침 식사</span>
+        <h3>🍜 누룽지, 라면</h3>
+      </div>
+    </li>
+    <li class="row">
+      <div class="when"><b>08:30</b><span>~ 10:00</span></div>
+      <div class="what">
+        <h3>☕ 복지관 시설이용 (커피 등)</h3>
+      </div>
+    </li>
+    <li class="row">
+      <div class="when"><b>10:00</b><span>~ 12:00</span></div>
+      <div class="what">
+        <h3>🏞️ 당항포 관광</h3>
+        <p class="addr">📍 경남 고성군 회화면 당항만로 1116 (당항포관광지)</p>
+        <div class="btns"><a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=당항포관광지"><i>N</i>네이버 검색</a></div>
+      </div>
+    </li>
+    <li class="row meal">
+      <div class="when"><b>12:00</b><span>~ 13:00</span></div>
+      <div class="what">
+        <span class="chip">점심 식사</span>
+        <h3>🍲 진국본가</h3>
+        <p class="addr">📍 경남 고성군 회화면 관인로 20 (배둔리 1288-74)</p>
+        <div class="note">🚗 차량 회수: 어제 저녁 식사 후 기와실비에 주차해 둔 승용차 1대를 찾아 귀가</div>
+        <div class="btns"><a class="nv" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=고성+진국본가"><i>N</i>네이버 검색</a></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<footer class="foot">즐겁고 안전한 용우회 1박 2일 여행 되세요!</footer>
+</div>
 </body>
 </html>
