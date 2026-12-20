@@ -70,17 +70,24 @@
     "link": "https://yongwoo-account.vercel.app/2026/chuug.html"
   },
   {
-    "date": "2026. 03. 01",
+    "date": "2026. 12. 19",
     "content": "통영고성 일정표",
     "type": "링크",
     "amount": 0,
     "link": "https://yongwoo-account.vercel.app/2026/%EC%9D%BC%EC%A0%95%ED%91%9C.html"
   },
   {
-    "date": "2026. 03. 01",
+    "date": "2026. 12. 19",
     "content": "통영고성 경비",
     "type": "출금",
     "amount": 947260,
     "link": "https://yongwoo-account.vercel.app/2026/longing.html"
+  },
+{
+    "date": "2026. 12. 19",
+    "content": "통영고성 사진",
+    "type": "링크",
+    "amount": 0,
+    "link": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSeWd2SuC3HJAurBZ9LB0tCOCG5y_yLvS_C6Tc33A9Xwsez5b71OYkmZZSkxLFj4hbDKB9sKhJj7sNj/pubhtml?widget=false&headers=false&chrome=false"
   }
 ]
