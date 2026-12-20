@@ -75,5 +75,12 @@
     "type": "출금",
     "amount": 947260,
     "link": "https://yongwoo-account.vercel.app/2026/longing.html"
+  },
+  {
+    "date": "2026. 03. 01",
+    "content": "통영고성 일정표",
+    "type": "링크",
+    "amount": 0,
+    "link": "https://yongwoo-account.vercel.app/2026/%EC%9D%BC%EC%A0%95%ED%91%9C.html"
   }
 ]
